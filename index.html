@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NEV Research Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #2b6cb0;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        th {
+            background: #2b6cb0;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f1f5f9;
+            cursor: pointer;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+        }
+
+        .left {
+            flex: 2;
+        }
+
+        .right {
+            flex: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🚗 NEV Research Dashboard</h1>
+
+<div class="container">
+
+    <!-- 左侧 -->
+    <div class="card left">
+        <input id="search" placeholder="搜索公司 (BYD / Tesla)" oninput="filterData()" />
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Company</th>
+                    <th>Incentive</th>
+                    <th>ESG Score</th>
+                </tr>
+            </thead>
+
+            <tbody id="tableBody"></tbody>
+        </table>
+    </div>
+
+    <!-- 右侧 -->
+    <div class="card right">
+        <h3>Company Detail</h3>
+        <div id="detail">
+            点击左侧公司查看详情
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+// 数据
+const data = [
+    { name: "BYD", incentive: 0.92, esg: 88 },
+    { name: "Tesla", incentive: 0.85, esg: 76 },
+    { name: "BMW", incentive: 0.78, esg: 89 },
+    { name: "Volkswagen", incentive: 0.81, esg: 84 },
+    { name: "NIO", incentive: 0.80, esg: 82 }
+];
+
+// 渲染表格
+function renderTable(list) {
+    const tbody = document.getElementById("tableBody");
+    tbody.innerHTML = "";
+
+    list.forEach(item => {
+        tbody.innerHTML += `
+            <tr onclick="showDetail('${item.name}', ${item.incentive}, ${item.esg})">
+                <td>${item.name}</td>
+                <td>${item.incentive}</td>
+                <td>${item.esg}</td>
+            </tr>
+        `;
+    });
+}
+
+// 搜索功能
+function filterData() {
+    const keyword = document.getElementById("search").value.toLowerCase();
+
+    const filtered = data.filter(item =>
+        item.name.toLowerCase().includes(keyword)
+    );
+
+    renderTable(filtered);
+}
+
+// 点击显示详情
+function showDetail(name, incentive, esg) {
+
+    let level = "";
+    if (incentive >= 0.85) level = "High Performer";
+    else if (incentive >= 0.8) level = "Medium Performer";
+    else level = "Low Performer";
+
+    document.getElementById("detail").innerHTML = `
+        <h2>${name}</h2>
+        <p><b>Incentive:</b> ${incentive}</p>
+        <p><b>ESG Score:</b> ${esg}</p>
+        <p><b>Status:</b> ${level}</p>
+    `;
+}
+
+// 初始化
+renderTable(data);
+
+</script>
+
+</body>
+</html>
